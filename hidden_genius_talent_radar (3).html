@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Genius | University Research Talent Radar &amp; Idea Incubator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#07090f',
+                            900: '#0d111a',
+                            850: '#131926',
+                            800: '#1a2233',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #07090f;
+            color: #e2e8f0;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 38%),
+                radial-gradient(circle at 88% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 38%),
+                radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(13, 17, 26, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gem-glow {
+            box-shadow: 0 0 28px -8px rgba(16, 185, 129, 0.35);
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #07090f; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- ========================================================= -->
+    <!-- TOP NAVIGATION BAR                                        -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <button onclick="switchView('radar')" class="flex items-center space-x-3 text-left group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-obsidian-950 font-extrabold shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
+                    <i data-lucide="radar" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="text-base sm:text-lg font-extrabold tracking-tight text-white block leading-none">
+                        Hidden<span class="text-emerald-400">Genius</span>
+                    </span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 block mt-0.5">
+                        Research Talent Radar
+                    </span>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden lg:flex items-center space-x-1 bg-obsidian-900/90 p-1 rounded-xl border border-white/10">
+                <button onclick="switchView('radar')" id="nav-radar" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-2 bg-emerald-500 text-obsidian-950">
+                    <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                    <span>Talent Radar</span>
+                    <span id="badge-students-count" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/25 text-current">0</span>
+                </button>
+                <button onclick="switchView('labs')" id="nav-labs" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition flex items-center space-x-2">
+                    <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+                    <span>Professor Labs</span>
+                    <span id="badge-labs-count" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-white/10 text-slate-300">0</span>
+                </button>
+                <button onclick="switchView('ideas')" id="nav-ideas" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition flex items-center space-x-2">
+                    <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                    <span>Idea Incubator</span>
+                    <span id="badge-ideas-count" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-white/10 text-slate-300">0</span>
+                </button>
+                <button onclick="switchView('constellations')" id="nav-constellations" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition flex items-center space-x-2">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Hidden Constellations</span>
+                </button>
+                <button onclick="switchView('info')" id="nav-info" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition flex items-center space-x-2">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                    <span>How It Works</span>
+                </button>
+            </nav>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex items-center space-x-2.5">
+                <button onclick="openIdeaModal()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs transition flex items-center space-x-1.5">
+                    <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Pitch Idea</span>
+                </button>
+                <button onclick="openAccountModal('student')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center space-x-1.5">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                    <span>Create an Account</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet View Switcher -->
+        <div class="flex lg:hidden border-t border-white/10 bg-obsidian-900/95 px-2 py-1.5 justify-around text-xs overflow-x-auto">
+            <button onclick="switchView('radar')" id="mnav-radar" class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold whitespace-nowrap">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span>Radar (<span id="mbadge-students">0</span>)</span>
+            </button>
+            <button onclick="switchView('labs')" id="mnav-labs" class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-slate-400 whitespace-nowrap">
+                <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+                <span>Labs (<span id="mbadge-labs">0</span>)</span>
+            </button>
+            <button onclick="switchView('ideas')" id="mnav-ideas" class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-slate-400 whitespace-nowrap">
+                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                <span>Ideas (<span id="mbadge-ideas">0</span>)</span>
+            </button>
+            <button onclick="switchView('constellations')" id="mnav-constellations" class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-slate-400 whitespace-nowrap">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Stars</span>
+            </button>
+            <button onclick="switchView('info')" id="mnav-info" class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-slate-400 whitespace-nowrap">
+                <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                <span>Info</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- HERO MISSION BANNER                                       -->
+    <!-- ========================================================= -->
+    <section class="border-b border-white/10 bg-gradient-to-b from-obsidian-900/90 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono mb-3">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Capability-Driven Research Discovery &amp; Mentorship</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                        Discover the brilliant builders universities <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">accidentally overlook.</span>
+                    </h1>
+                    <p class="mt-2.5 text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Google finds information. LinkedIn finds employees. <strong class="text-slate-200">Hidden Genius</strong> matches students and faculty by grit, independent shipping velocity, and bold zero-to-one project ideas—not GPA gates.
+                    </p>
+                </div>
+
+                <!-- Live Metrics Strip -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 flex-shrink-0">
+                    <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center">
+                        <span class="block text-xl sm:text-2xl font-extrabold font-mono text-emerald-400" id="stat-gems-count">0</span>
+                        <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Hidden Gems</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center">
+                        <span class="block text-xl sm:text-2xl font-extrabold font-mono text-cyan-400" id="stat-labs-count">0</span>
+                        <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Active Labs</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center">
+                        <span class="block text-xl sm:text-2xl font-extrabold font-mono text-amber-400" id="stat-ideas-count">0</span>
+                        <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Student Ideas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT CONTAINER                                    -->
+    <!-- ========================================================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: TALENT RADAR (STUDENTS)                           -->
+        <!-- ========================================================= -->
+        <section id="view-radar" class="space-y-6">
+            <!-- Natural Language Search & Filter Controls -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                        <input
+                            type="text"
+                            id="radar-search-input"
+                            oninput="renderStudents()"
+                            placeholder="Natural language search: e.g. 'Python machine learning healthcare' or 'embedded C++ robotics'..."
+                            class="w-full pl-10 pr-4 py-2.5 bg-obsidian-950/90 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"
+                        >
+                    </div>
+
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
+                        <select id="filter-major" onchange="renderStudents()" class="px-3.5 py-2.5 bg-obsidian-950/90 border border-white/10 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <option value="all">All Academic Majors</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Data Science & AI">Data Science &amp; AI</option>
+                            <option value="Biology / Pre-Med">Biology / Pre-Med</option>
+                            <option value="Mechanical / Robotics">Mechanical / Robotics</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Math / Physics">Math / Physics</option>
+                            <option value="Interdisciplinary">Interdisciplinary</option>
+                        </select>
+
+                        <select id="filter-category" onchange="renderStudents()" class="px-3.5 py-2.5 bg-obsidian-950/90 border border-white/10 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <option value="all">All Candidate Profiles</option>
+                            <option value="gems">💎 Hidden Genius Gems Only</option>
+                            <option value="standard">Standard Profiles</option>
+                        </select>
+
+                        <button id="btn-sort-toggle" onclick="toggleSortMode()" class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition flex items-center space-x-1.5 whitespace-nowrap">
+                            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+                            <span id="sort-mode-label">Rank by Research Potential</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Match Banner (Appears when routed from a Professor Lab) -->
+                <div id="active-lab-match-banner" class="hidden items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-xs text-cyan-200">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i>
+                        <span id="active-lab-match-text">Matching candidates for lab...</span>
+                    </div>
+                    <button onclick="clearSearchFilter()" class="text-cyan-300 hover:text-white underline font-semibold whitespace-nowrap">
+                        Clear Filter
+                    </button>
+                </div>
+            </div>
+
+            <!-- Student Cards Grid -->
+            <div id="students-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically Rendered -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: PROFESSOR LABS                                    -->
+        <!-- ========================================================= -->
+        <section id="view-labs" class="hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                        <i data-lucide="flask-conical" class="w-5 h-5 text-cyan-400"></i>
+                        <span>Professor Accounts &amp; Research Labs</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Manage faculty research openings, add or remove required lab qualifications, or match candidates directly on the Talent Radar.
+                    </p>
+                </div>
+                <button onclick="openAccountModal('professor')" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 font-bold text-xs transition flex items-center space-x-2 self-start sm:self-auto">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Create Professor Account</span>
+                </button>
+            </div>
+
+            <div id="labs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Dynamically Rendered -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: STUDENT IDEA INCUBATOR & PROFESSOR MENTORSHIP     -->
+        <!-- ========================================================= -->
+        <section id="view-ideas" class="hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-amber-500/25">
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">Student-Led Research</span>
+                        <span class="text-xs font-mono text-slate-400">Zero-to-One Guidance</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-white flex items-center space-x-2 mt-1.5">
+                        <i data-lucide="lightbulb" class="w-5 h-5 text-amber-400"></i>
+                        <span>Student Idea Incubator &amp; Faculty Mentorship</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1 max-w-2xl">
+                        Have a bold research or engineering idea but don't know where to start? Upload your concept, outline what guidance you need, and connect with professors willing to mentor your build.
+                    </p>
+                </div>
+                <button onclick="openIdeaModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-bold text-xs transition flex items-center space-x-2 self-start sm:self-auto flex-shrink-0 shadow-lg shadow-amber-500/20">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Upload Project Idea</span>
+                </button>
+            </div>
+
+            <!-- Filter Bar for Ideas -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="relative flex-grow">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input type="text" id="idea-search-input" oninput="renderIdeas()" placeholder="Search ideas by problem, domain, or needed guidance..." class="w-full pl-10 pr-4 py-2 bg-obsidian-950/90 border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="idea-status-filter" onchange="renderIdeas()" class="px-3.5 py-2 bg-obsidian-950/90 border border-white/10 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-500">
+                        <option value="all">All Project Ideas</option>
+                        <option value="seeking">🟡 Seeking Mentor</option>
+                        <option value="mentored">🟢 Mentorship Active</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Ideas Grid -->
+            <div id="ideas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Dynamically Rendered -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: HIDDEN CONSTELLATIONS (TEAM RADAR VISUALIZATION)  -->
+        <!-- ========================================================= -->
+        <section id="view-constellations" class="hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i>
+                            <span>Hidden Constellations &amp; Interdisciplinary Pods</span>
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Visualizing student builders as stars on a capability radar and clustering complementary domains into ready-to-deploy research teams.
+                        </p>
+                    </div>
+                    <button onclick="openAccountModal('student')" class="px-4 py-2 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-200 hover:bg-indigo-500/30 text-xs font-semibold transition self-start sm:self-auto">
+                        + Add Student to Radar
+                    </button>
+                </div>
+
+                <div id="constellation-content">
+                    <!-- Dynamically Rendered -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 5: HELP / INFO (MISSION, POTENTIAL SCORE & METRICS)  -->
+        <!-- ========================================================= -->
+        <section id="view-info" class="hidden space-y-8">
+            <!-- Origin Story & Mission -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 border border-emerald-500/25">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono mb-4">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    <span>Why We Built Hidden Genius</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-4">
+                    Eliminating GPA Gatekeeping in University Research
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-300 leading-relaxed">
+                    <div class="space-y-3">
+                        <p>
+                            Every semester, professors struggle to find reliable student researchers while thousands of talented builders go completely unnoticed. Traditional university portals filter students almost exclusively by <strong class="text-white">GPA</strong> or existing lab connections.
+                        </p>
+                        <p>
+                            That system overlooks students who work part-time jobs to pay tuition, switch majors late, or learn better by building real software and hardware outside of standardized exams.
+                        </p>
+                    </div>
+                    <div class="space-y-3">
+                        <p>
+                            <strong class="text-emerald-400">Hidden Genius</strong> flips the model from credentialism to <strong class="text-white">evidence of capability</strong>. By measuring curiosity, persistence, and independent project velocity—and giving students an Idea Incubator to pitch concepts directly to faculty—we connect professors with high-grit innovators.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-obsidian-950/90 border border-white/10 text-xs font-mono text-emerald-300">
+                            "Google finds information. LinkedIn finds employees. Hidden Genius finds the brilliant students universities don't even know they're overlooking yet."
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How Research Potential Score Is Calculated -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+                <h3 class="text-xl font-bold text-white flex items-center space-x-2 mb-2">
+                    <i data-lucide="cpu" class="w-5 h-5 text-cyan-400"></i>
+                    <span>What Is the "Research Potential Score" &amp; How Is It Calculated?</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 mb-6">
+                    Instead of ranking candidates by test scores, Hidden Genius computes a 0–99 <strong class="text-white">Research Potential Score</strong> by averaging three core behavioral and engineering vectors:
+                </p>
+
+                <div class="p-4 rounded-xl bg-obsidian-950 border border-cyan-500/30 font-mono text-xs sm:text-sm text-cyan-300 text-center mb-6">
+                    Research Potential Score = Round( (Curiosity + Persistence + Tech Growth) ÷ 3 )
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-obsidian-950/80 border border-white/10">
+                        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">01 · Curiosity (0–99)</span>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            Measures self-directed exploration beyond course syllabi—side experiments, independent questions, and cross-disciplinary tinkering.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian-950/80 border border-white/10">
+                        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold">02 · Persistence (0–99)</span>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            Measures grit and follow-through—shipping complete projects, debugging hard problems, and balancing work/life commitments with building.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian-950/80 border border-white/10">
+                        <span class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-bold">03 · Tech Growth (0–99)</span>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            Measures learning velocity—how rapidly a student picks up new frameworks, languages, lab tools, and open-source workflows.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grit Delta & Candidate Categorization -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2 mb-3">
+                        <i data-lucide="trending-up" class="w-5 h-5 text-emerald-400"></i>
+                        <span>Understanding "Grit Delta"</span>
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        <strong class="text-white">Grit Delta</strong> measures the gap between a student's real-world Research Potential Score and their GPA converted to a 100-point scale:
+                    </p>
+                    <div class="p-3 rounded-xl bg-obsidian-950 border border-white/10 font-mono text-xs text-slate-200 mb-4">
+                        Grit Delta = Potential Score − ((GPA ÷ 4.0) × 100)
+                    </div>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li class="flex items-start space-x-2">
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono font-bold">+14</span>
+                            <span><strong>Positive Delta:</strong> Builder capability is higher than transcript GPA—an overlooked student traditional searches miss.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="px-2 py-0.5 rounded bg-white/10 text-slate-300 font-mono font-bold">-6</span>
+                            <span><strong>Zero or Negative Delta:</strong> Still a strong student, but their high GPA already makes them visible to traditional searches.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2 mb-3">
+                        <i data-lucide="gem" class="w-5 h-5 text-emerald-400"></i>
+                        <span>How Cards Are Categorized</span>
+                    </h3>
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35">
+                            <span class="font-mono font-bold text-emerald-300 block mb-1">💎 HIDDEN GENIUS GEM</span>
+                            <p class="text-slate-300 leading-relaxed">
+                                Automatically awarded when <strong>GPA &lt; 3.60</strong> AND <strong>Research Potential Score ≥ 90</strong>. These candidates represent high-output builders most likely to be screened out by GPA cutoffs.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian-950/80 border border-white/10">
+                            <span class="font-mono font-bold text-slate-300 block mb-1">STANDARD PROFILE</span>
+                            <p class="text-slate-400 leading-relaxed">
+                                Assigned when GPA is 3.60 or above (already visible via GPA filters) or when Research Potential Score is below 90.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: UNIFIED CREATE ACCOUNT & EDIT QUALIFICATIONS     -->
+    <!-- ========================================================= -->
+    <div id="account-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-obsidian-900 border border-white/15 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl my-8">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                <div>
+                    <span id="account-modal-eyebrow" class="text-[10px] font-mono uppercase tracking-wider text-emerald-400">Onboarding Portal</span>
+                    <h3 id="account-modal-title" class="text-lg font-bold text-white">Create an Account</h3>
+                </div>
+                <button onclick="closeAccountModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Role Switcher (Hidden when editing an existing record) -->
+            <div id="role-switcher-tabs" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-obsidian-950 border border-white/10 mb-6">
+                <button type="button" id="tab-role-student" onclick="setAccountRole('student')" class="py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-2 bg-emerald-500 text-obsidian-950">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                    <span>Student Account</span>
+                </button>
+                <button type="button" id="tab-role-professor" onclick="setAccountRole('professor')" class="py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 text-slate-400 hover:text-white">
+                    <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                    <span>Professor Account</span>
+                </button>
+            </div>
+
+            <!-- FORM A: STUDENT ACCOUNT & QUALIFICATIONS -->
+            <form id="student-form" onsubmit="handleSaveStudent(event)" class="space-y-4">
+                <input type="hidden" id="student-edit-id" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Full Name *</label>
+                        <input type="text" id="f-student-name" required placeholder="e.g., Maya Lin" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Academic Major *</label>
+                        <select id="f-student-major" required class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Data Science & AI">Data Science &amp; AI</option>
+                            <option value="Biology / Pre-Med">Biology / Pre-Med</option>
+                            <option value="Mechanical / Robotics">Mechanical / Robotics</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Math / Physics">Math / Physics</option>
+                            <option value="Interdisciplinary">Interdisciplinary</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Current GPA (0.0–4.0) *</label>
+                        <input type="number" step="0.01" min="0" max="4.0" id="f-student-gpa" required placeholder="3.25" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Research Domain *</label>
+                        <select id="f-student-domain" required class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                            <option value="Bioinformatics & Health">Bioinformatics &amp; Health</option>
+                            <option value="Systems & Cybersecurity">Systems &amp; Cybersecurity</option>
+                            <option value="Robotics & Hardware">Robotics &amp; Hardware</option>
+                            <option value="Data & Computational Science">Data &amp; Computational Science</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">GitHub / Portfolio</label>
+                        <input type="text" id="f-student-github" placeholder="github.com/mayalin" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Independent Projects &amp; Builder Evidence *</label>
+                    <textarea id="f-student-projects" rows="3" required placeholder="Describe open-source contributions, personal builds, hackathons, or work commitments..." class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Technical Qualifications / Skills (Comma-separated) *</label>
+                    <input type="text" id="f-student-skills" required placeholder="Python, PyTorch, FastAPI, Docker, SQL" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <!-- Trait Vector Sliders -->
+                <div class="p-4 rounded-xl bg-obsidian-950/90 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-white">Research Potential Trait Vectors</span>
+                        <span class="text-xs font-mono text-emerald-400">Calculated Potential: <strong id="preview-potential-score">92</strong>/99</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>Curiosity</span>
+                                <span id="val-curiosity" class="font-mono text-white">94</span>
+                            </div>
+                            <input type="range" id="f-curiosity" min="50" max="99" value="94" oninput="updatePotentialPreview()" class="w-full accent-emerald-400">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>Persistence</span>
+                                <span id="val-persistence" class="font-mono text-white">92</span>
+                            </div>
+                            <input type="range" id="f-persistence" min="50" max="99" value="92" oninput="updatePotentialPreview()" class="w-full accent-cyan-400">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>Tech Growth</span>
+                                <span id="val-growth" class="font-mono text-white">90</span>
+                            </div>
+                            <input type="range" id="f-growth" min="50" max="99" value="90" oninput="updatePotentialPreview()" class="w-full accent-indigo-400">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" onclick="closeAccountModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold transition">
+                        Cancel
+                    </button>
+                    <button type="submit" id="student-save-btn" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition">
+                        Create Student Account
+                    </button>
+                </div>
+            </form>
+
+            <!-- FORM B: PROFESSOR ACCOUNT & LAB QUALIFICATIONS -->
+            <form id="professor-form" onsubmit="handleSaveProfessor(event)" class="hidden space-y-4">
+                <input type="hidden" id="professor-edit-id" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Professor Name *</label>
+                        <input type="text" id="f-prof-name" required placeholder="e.g., Dr. Elena Rostova" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Department / Lab Name *</label>
+                        <input type="text" id="f-prof-dept" required placeholder="e.g., Biomedical AI Lab" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Research Project Title *</label>
+                    <input type="text" id="f-prof-title" required placeholder="e.g., Early Sepsis Detection via Edge Telemetry" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Project Mission &amp; Research Goals *</label>
+                    <textarea id="f-prof-desc" rows="3" required placeholder="Describe what your lab is building and what kind of student researcher you want to mentor..." class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Required Lab Qualifications (Comma-separated) *</label>
+                    <input type="text" id="f-prof-skills" required placeholder="Python, Statistics, Pandas, Healthcare Data" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500">
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" onclick="closeAccountModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold transition">
+                        Cancel
+                    </button>
+                    <button type="submit" id="professor-save-btn" class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 font-bold text-xs shadow-lg shadow-cyan-500/20 transition">
+                        Create Professor Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: UPLOAD / EDIT STUDENT PROJECT IDEA               -->
+    <!-- ========================================================= -->
+    <div id="idea-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-obsidian-900 border border-amber-500/30 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl my-8">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400">Student Idea Incubator</span>
+                    <h3 id="idea-modal-title" class="text-lg font-bold text-white">Upload Your Project Idea</h3>
+                </div>
+                <button onclick="closeIdeaModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="idea-form" onsubmit="handleSaveIdea(event)" class="space-y-4">
+                <input type="hidden" id="idea-edit-id" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Your Name *</label>
+                        <input type="text" id="f-idea-student" required placeholder="e.g., Jordan Alvarez" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Major / Year *</label>
+                        <input type="text" id="f-idea-major" required placeholder="e.g., Sophomore · CS" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Project Idea Title *</label>
+                        <input type="text" id="f-idea-title" required placeholder="e.g., Low-Cost Smart Cane for Visually Impaired" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Research Domain *</label>
+                        <select id="f-idea-domain" required class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                            <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                            <option value="Bioinformatics & Health">Bioinformatics &amp; Health</option>
+                            <option value="Systems & Cybersecurity">Systems &amp; Cybersecurity</option>
+                            <option value="Robotics & Hardware">Robotics &amp; Hardware</option>
+                            <option value="Data & Computational Science">Data &amp; Computational Science</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">The Problem &amp; What You Want to Build *</label>
+                    <textarea id="f-idea-problem" rows="3" required placeholder="Describe what problem you noticed and what you want to create..." class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Where Are You Stuck? (Guidance Needed) *</label>
+                    <textarea id="f-idea-stuck" rows="2" required placeholder="e.g., I know basic Python, but don't know how to pick ultrasonic sensors, train a lightweight vision model, or design a study." class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Skills You Already Have (Comma-separated)</label>
+                    <input type="text" id="f-idea-skills" placeholder="Python, Arduino Basics, Figma" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" onclick="closeIdeaModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold transition">
+                        Cancel
+                    </button>
+                    <button type="submit" id="idea-save-btn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition">
+                        Publish Project Idea
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: PROFESSOR MENTORSHIP OFFER                       -->
+    <!-- ========================================================= -->
+    <div id="mentor-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-obsidian-900 border border-cyan-500/35 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl my-8">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-400">Faculty Mentorship Pledge</span>
+                    <h3 class="text-lg font-bold text-white">Guide &amp; Mentor Student Idea</h3>
+                </div>
+                <button onclick="closeMentorModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="mentor-idea-preview" class="p-3.5 rounded-xl bg-obsidian-950/90 border border-white/10 mb-4 text-xs">
+                <!-- Filled dynamically -->
+            </div>
+
+            <form id="mentor-form" onsubmit="handleSaveMentorOffer(event)" class="space-y-4">
+                <input type="hidden" id="mentor-target-idea-id" value="">
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Select Registered Professor (or Enter Below)</label>
+                    <select id="f-mentor-prof-select" onchange="autofillMentorFromLab()" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-xs text-cyan-300 focus:outline-none focus:border-cyan-500">
+                        <option value="">-- Choose an existing Professor Account --</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Professor Name &amp; Title *</label>
+                        <input type="text" id="f-mentor-name" required placeholder="e.g., Dr. Marcus Vance" class="w-full px-3.5 py-2 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Department / Lab *</label>
+                        <input type="text" id="f-mentor-dept" required placeholder="e.g., Computer Science" class="w-full px-3.5 py-2 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">First-Step Roadmap &amp; How You Will Guide Them *</label>
+                    <textarea id="f-mentor-note" rows="3" required placeholder="e.g., Great problem! Meet me at the lab Thursday at 3 PM—we can supply the hardware kit and help you build your first prototype." class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-500"></textarea>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" onclick="closeMentorModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 font-bold text-xs shadow-lg shadow-cyan-500/20 transition flex items-center space-x-1.5">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>Commit to Mentor Student</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: CUSTOM CONFIRMATION DIALOG (NO WINDOW.CONFIRM)   -->
+    <!-- ========================================================= -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-obsidian-900 border border-red-500/30 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-start space-x-3.5">
+                <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 flex-shrink-0">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 id="confirm-title" class="text-base font-bold text-white">Confirm Deletion</h4>
+                    <p id="confirm-message" class="text-xs text-slate-400 mt-1 leading-relaxed">Are you sure you want to remove this record?</p>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2.5 mt-6">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold transition">
+                    Cancel
+                </button>
+                <button id="confirm-proceed-btn" class="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-white text-xs font-bold transition">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOAST NOTIFICATION                                        -->
+    <!-- ========================================================= -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-obsidian-900 border border-emerald-500/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-start space-x-3">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+        <div>
+            <p id="toast-title" class="text-xs font-bold text-white">Saved</p>
+            <p id="toast-msg" class="text-[11px] text-slate-300 mt-0.5">Action completed.</p>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER                                                    -->
+    <!-- ========================================================= -->
+    <footer class="border-t border-white/10 bg-obsidian-950/90 mt-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center space-x-2">
+                <span class="font-bold text-white">Hidden<span class="text-emerald-400">Genius</span></span>
+                <span>·</span>
+                <span>Capability-First University Talent Radar &amp; Idea Incubator</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <button onclick="switchView('ideas')" class="hover:text-amber-300 transition">Idea Incubator</button>
+                <button onclick="switchView('info')" class="hover:text-emerald-300 transition">How It Works &amp; Formula</button>
+                <button onclick="confirmClearAllData()" class="text-red-400/80 hover:text-red-300 transition">Reset All Data</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION LOGIC                                         -->
+    <!-- ========================================================= -->
+    <script>
+        const STORAGE_KEY_STUDENTS = 'hidden_genius_students';
+        const STORAGE_KEY_PROFESSORS = 'hidden_genius_professors';
+        const STORAGE_KEY_IDEAS = 'hidden_genius_ideas';
+
+        // Application State (starts empty until accounts or project ideas are created)
+        let students = [];
+        let professors = [];
+        let studentIdeas = [];
+        let sortByPotential = true;
+        let pendingConfirmCallback = null;
+
+        // =========================================================
+        // STORAGE & COUNTERS
+        // =========================================================
+        function loadFromStorage() {
+            try {
+                const rawStudents = localStorage.getItem(STORAGE_KEY_STUDENTS);
+                const rawProfs = localStorage.getItem(STORAGE_KEY_PROFESSORS);
+                const rawIdeas = localStorage.getItem(STORAGE_KEY_IDEAS);
+                students = rawStudents ? JSON.parse(rawStudents) : [];
+                professors = rawProfs ? JSON.parse(rawProfs) : [];
+                studentIdeas = rawIdeas ? JSON.parse(rawIdeas) : [];
+            } catch (e) {
+                console.error('Failed to read localStorage:', e);
+                students = [];
+                professors = [];
+                studentIdeas = [];
+            }
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students));
+                localStorage.setItem(STORAGE_KEY_PROFESSORS, JSON.stringify(professors));
+                localStorage.setItem(STORAGE_KEY_IDEAS, JSON.stringify(studentIdeas));
+            } catch (e) {
+                console.error('Failed to write localStorage:', e);
+            }
+            updateGlobalCounters();
+        }
+
+        function updateGlobalCounters() {
+            const gemCount = students.filter(isHiddenGeniusGem).length;
+            document.getElementById('badge-students-count').innerText = students.length;
+            document.getElementById('badge-labs-count').innerText = professors.length;
+            document.getElementById('badge-ideas-count').innerText = studentIdeas.length;
+            document.getElementById('mbadge-students').innerText = students.length;
+            document.getElementById('mbadge-labs').innerText = professors.length;
+            document.getElementById('mbadge-ideas').innerText = studentIdeas.length;
+            document.getElementById('stat-gems-count').innerText = gemCount;
+            document.getElementById('stat-labs-count').innerText = professors.length;
+            document.getElementById('stat-ideas-count').innerText = studentIdeas.length;
+        }
+
+        // =========================================================
+        // SCORING & CLASSIFICATION HELPERS
+        // =========================================================
+        function calculatePotentialScore(curiosity, persistence, growth) {
+            return Math.round((Number(curiosity) + Number(persistence) + Number(growth)) / 3);
+        }
+
+        function calculateGritDelta(potentialScore, gpa) {
+            const gpaEquivalent = (Number(gpa) / 4.0) * 100;
+            return Math.round(Number(potentialScore) - gpaEquivalent);
+        }
+
+        function isHiddenGeniusGem(student) {
+            return Number(student.gpa) < 3.60 && Number(student.score) >= 90;
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // =========================================================
+        // VIEW SWITCHING
+        // =========================================================
+        function switchView(viewName) {
+            ['radar', 'labs', 'ideas', 'constellations', 'info'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${v}`);
+                const mNavBtn = document.getElementById(`mnav-${v}`);
+                if (navBtn) {
+                    navBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition flex items-center space-x-2';
+                }
+                if (mNavBtn) {
+                    mNavBtn.className = 'flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-slate-400 whitespace-nowrap';
+                }
+            });
+
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${viewName}`);
+            const activeMNav = document.getElementById(`mnav-${viewName}`);
+            if (activeNav) {
+                activeNav.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-2 bg-emerald-500 text-obsidian-950';
+            }
+            if (activeMNav) {
+                activeMNav.className = 'flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold whitespace-nowrap';
+            }
+
+            if (viewName === 'constellations') {
+                renderConstellations();
+            } else if (viewName === 'labs') {
+                renderLabs();
+            } else if (viewName === 'ideas') {
+                renderIdeas();
+            } else if (viewName === 'radar') {
+                renderStudents();
+            }
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // ACCOUNT CREATION & EDITING MODAL LOGIC
+        // =========================================================
+        function setAccountRole(role) {
+            const studentForm = document.getElementById('student-form');
+            const profForm = document.getElementById('professor-form');
+            const tabStudent = document.getElementById('tab-role-student');
+            const tabProf = document.getElementById('tab-role-professor');
+
+            if (role === 'student') {
+                studentForm.classList.remove('hidden');
+                profForm.classList.add('hidden');
+                tabStudent.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-2 bg-emerald-500 text-obsidian-950';
+                tabProf.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 text-slate-400 hover:text-white';
+            } else {
+                studentForm.classList.add('hidden');
+                profForm.classList.remove('hidden');
+                tabProf.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-2 bg-cyan-500 text-obsidian-950';
+                tabStudent.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 text-slate-400 hover:text-white';
+            }
+            lucide.createIcons();
+        }
+
+        function openAccountModal(role = 'student', editId = '') {
+            document.getElementById('student-form').reset();
+            document.getElementById('professor-form').reset();
+            document.getElementById('student-edit-id').value = '';
+            document.getElementById('professor-edit-id').value = '';
+
+            const roleTabs = document.getElementById('role-switcher-tabs');
+
+            if (editId && role === 'student') {
+                const st = students.find(s => s.id === editId);
+                if (!st) return;
+                roleTabs.classList.add('hidden');
+                setAccountRole('student');
+                document.getElementById('account-modal-eyebrow').innerText = 'Candidate Qualifications';
+                document.getElementById('account-modal-title').innerText = `Edit Qualifications · ${st.name}`;
+                document.getElementById('student-save-btn').innerText = 'Save Qualification Changes';
+
+                document.getElementById('student-edit-id').value = st.id;
+                document.getElementById('f-student-name').value = st.name;
+                document.getElementById('f-student-major').value = st.major || 'Computer Science';
+                document.getElementById('f-student-gpa').value = st.gpa;
+                document.getElementById('f-student-domain').value = st.domain;
+                document.getElementById('f-student-github').value = st.github || '';
+                document.getElementById('f-student-projects').value = st.projects;
+                document.getElementById('f-student-skills').value = (st.skills || []).join(', ');
+                document.getElementById('f-curiosity').value = st.curiosity || 92;
+                document.getElementById('f-persistence').value = st.persistence || 90;
+                document.getElementById('f-growth').value = st.growth || 90;
+                updatePotentialPreview();
+            } else if (editId && role === 'professor') {
+                const pr = professors.find(p => p.id === editId);
+                if (!pr) return;
+                roleTabs.classList.add('hidden');
+                setAccountRole('professor');
+                document.getElementById('account-modal-eyebrow').innerText = 'Faculty Lab Account';
+                document.getElementById('account-modal-title').innerText = `Edit Professor Account · ${pr.prof}`;
+                document.getElementById('professor-save-btn').innerText = 'Save Professor Account';
+
+                document.getElementById('professor-edit-id').value = pr.id;
+                document.getElementById('f-prof-name').value = pr.prof;
+                document.getElementById('f-prof-dept').value = pr.dept;
+                document.getElementById('f-prof-title').value = pr.title;
+                document.getElementById('f-prof-desc').value = pr.desc;
+                document.getElementById('f-prof-skills').value = (pr.skills || []).join(', ');
+            } else {
+                roleTabs.classList.remove('hidden');
+                setAccountRole(role);
+                document.getElementById('account-modal-eyebrow').innerText = 'Onboarding Portal';
+                document.getElementById('account-modal-title').innerText = 'Create an Account';
+                document.getElementById('student-save-btn').innerText = 'Create Student Account';
+                document.getElementById('professor-save-btn').innerText = 'Create Professor Account';
+                updatePotentialPreview();
+            }
+
+            document.getElementById('account-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeAccountModal() {
+            document.getElementById('account-modal').classList.add('hidden');
+        }
+
+        function updatePotentialPreview() {
+            const c = Number(document.getElementById('f-curiosity').value);
+            const p = Number(document.getElementById('f-persistence').value);
+            const g = Number(document.getElementById('f-growth').value);
+            document.getElementById('val-curiosity').innerText = c;
+            document.getElementById('val-persistence').innerText = p;
+            document.getElementById('val-growth').innerText = g;
+            document.getElementById('preview-potential-score').innerText = calculatePotentialScore(c, p, g);
+        }
+
+        function handleSaveStudent(e) {
+            e.preventDefault();
+            const editId = document.getElementById('student-edit-id').value;
+            const name = document.getElementById('f-student-name').value.trim();
+            const major = document.getElementById('f-student-major').value;
+            const gpa = parseFloat(document.getElementById('f-student-gpa').value).toFixed(2);
+            const domain = document.getElementById('f-student-domain').value;
+            const github = document.getElementById('f-student-github').value.trim();
+            const projects = document.getElementById('f-student-projects').value.trim();
+            const skills = document.getElementById('f-student-skills').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const curiosity = Number(document.getElementById('f-curiosity').value);
+            const persistence = Number(document.getElementById('f-persistence').value);
+            const growth = Number(document.getElementById('f-growth').value);
+            const score = calculatePotentialScore(curiosity, persistence, growth);
+
+            if (editId) {
+                const idx = students.findIndex(s => s.id === editId);
+                if (idx !== -1) {
+                    students[idx] = { ...students[idx], name, major, gpa, domain, github, projects, skills, curiosity, persistence, growth, score };
+                }
+                showToast('Qualifications Updated', `${name}'s profile has been updated.`);
+            } else {
+                students.unshift({
+                    id: 'stu_' + Date.now(),
+                    name,
+                    major,
+                    gpa,
+                    domain,
+                    github,
+                    projects,
+                    skills,
+                    curiosity,
+                    persistence,
+                    growth,
+                    score
+                });
+                showToast('Student Account Created', `${name} added to the Talent Radar.`);
+            }
+
+            saveToStorage();
+            closeAccountModal();
+            switchView('radar');
+        }
+
+        function handleSaveProfessor(e) {
+            e.preventDefault();
+            const editId = document.getElementById('professor-edit-id').value;
+            const prof = document.getElementById('f-prof-name').value.trim();
+            const dept = document.getElementById('f-prof-dept').value.trim();
+            const title = document.getElementById('f-prof-title').value.trim();
+            const desc = document.getElementById('f-prof-desc').value.trim();
+            const skills = document.getElementById('f-prof-skills').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            if (editId) {
+                const idx = professors.findIndex(p => p.id === editId);
+                if (idx !== -1) {
+                    professors[idx] = { ...professors[idx], prof, dept, title, desc, skills };
+                }
+                showToast('Professor Account Updated', `${prof}'s lab details were saved.`);
+            } else {
+                professors.unshift({
+                    id: 'prof_' + Date.now(),
+                    prof,
+                    dept,
+                    title,
+                    desc,
+                    skills
+                });
+                showToast('Professor Account Created', `${prof} (${dept}) is now live.`);
+            }
+
+            saveToStorage();
+            closeAccountModal();
+            switchView('labs');
+        }
+
+        // =========================================================
+        // TALENT RADAR RENDERING & FILTERING
+        // =========================================================
+        function toggleSortMode() {
+            sortByPotential = !sortByPotential;
+            const label = document.getElementById('sort-mode-label');
+            const btn = document.getElementById('btn-sort-toggle');
+            if (sortByPotential) {
+                label.innerText = 'Rank by Research Potential';
+                btn.className = 'px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition flex items-center space-x-1.5 whitespace-nowrap';
+            } else {
+                label.innerText = 'Traditional View: Sort by GPA';
+                btn.className = 'px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-semibold hover:bg-amber-500/25 transition flex items-center space-x-1.5 whitespace-nowrap';
+            }
+            renderStudents();
+        }
+
+        function clearSearchFilter() {
+            document.getElementById('radar-search-input').value = '';
+            document.getElementById('filter-major').value = 'all';
+            document.getElementById('filter-category').value = 'all';
+            document.getElementById('active-lab-match-banner').classList.add('hidden');
+            document.getElementById('active-lab-match-banner').classList.remove('flex');
+            renderStudents();
+        }
+
+        function renderStudents() {
+            const grid = document.getElementById('students-grid');
+            const query = (document.getElementById('radar-search-input')?.value || '').trim().toLowerCase();
+            const majorFilter = document.getElementById('filter-major')?.value || 'all';
+            const categoryFilter = document.getElementById('filter-category')?.value || 'all';
+
+            if (students.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-12 text-center border border-dashed border-white/15">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto mb-4">
+                            <i data-lucide="radar" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">No Student Profiles on the Radar Yet</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto mt-1.5 leading-relaxed">
+                            Your database starts clean. Create a Student Account with real projects, technical skills, and behavioral trait scores to see Hidden Genius surface overlooked talent.
+                        </p>
+                        <button onclick="openAccountModal('student')" class="mt-5 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs inline-flex items-center space-x-2 transition">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            <span>Create First Student Account</span>
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const queryTokens = query.split(/[\s,]+/).filter(t => t.length > 1);
+
+            let filtered = students.filter(st => {
+                const gem = isHiddenGeniusGem(st);
+                if (majorFilter !== 'all' && st.major !== majorFilter) return false;
+                if (categoryFilter === 'gems' && !gem) return false;
+                if (categoryFilter === 'standard' && gem) return false;
+
+                if (queryTokens.length > 0) {
+                    const haystack = `${st.name} ${st.major} ${st.domain} ${st.projects} ${(st.skills || []).join(' ')}`.toLowerCase();
+                    const matchesAny = queryTokens.some(tok => haystack.includes(tok));
+                    if (!matchesAny) return false;
+                }
+                return true;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortByPotential) {
+                    return Number(b.score) - Number(a.score);
+                }
+                return Number(b.gpa) - Number(a.gpa);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-10 text-center">
+                        <p class="text-sm font-semibold text-white">No matching student candidates found.</p>
+                        <p class="text-xs text-slate-400 mt-1">Try broadening your search keywords or resetting the major/category filters.</p>
+                        <button onclick="clearSearchFilter()" class="mt-4 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">
+                            Reset All Filters
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(st => {
+                const gem = isHiddenGeniusGem(st);
+                const gritDelta = calculateGritDelta(st.score, st.gpa);
+                const deltaFormatted = gritDelta >= 0 ? `+${gritDelta}` : `${gritDelta}`;
+
+                return `
+                    <article class="glass-card rounded-2xl p-6 flex flex-col justify-between transition duration-200 ${gem ? 'gem-glow' : 'hover:border-white/20'}">
+                        <div>
+                            <!-- Top Status & Action Bar -->
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div>
+                                    ${gem
+                                        ? `<span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mb-2"><span>💎 HIDDEN GENIUS GEM</span></span>`
+                                        : `<span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-white/5 text-slate-400 border border-white/10 mb-2"><span>STANDARD PROFILE</span></span>`
+                                    }
+                                    <h3 class="text-lg font-bold text-white leading-snug">${escapeHTML(st.name)}</h3>
+                                    <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] font-mono text-slate-400">
+                                        <span class="text-cyan-300">${escapeHTML(st.major || 'Computer Science')}</span>
+                                        <span>·</span>
+                                        <span>${escapeHTML(st.domain)}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Potential Score Badge -->
+                                <div class="text-right flex-shrink-0">
+                                    <div class="px-3 py-1.5 rounded-xl bg-obsidian-950 border ${gem ? 'border-emerald-500/50 text-emerald-400' : 'border-white/15 text-white'}">
+                                        <span class="block text-xl font-extrabold font-mono leading-none">${st.score}</span>
+                                        <span class="text-[9px] font-mono uppercase tracking-wider text-slate-400">Potential</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- GPA vs Grit Delta Strip -->
+                            <div class="grid grid-cols-2 gap-2 mb-4 text-xs font-mono">
+                                <div class="px-3 py-2 rounded-xl bg-obsidian-950/90 border border-white/10 flex items-center justify-between">
+                                    <span class="text-slate-400">GPA</span>
+                                    <span class="font-bold text-white">${escapeHTML(st.gpa)}</span>
+                                </div>
+                                <div class="px-3 py-2 rounded-xl bg-obsidian-950/90 border border-white/10 flex items-center justify-between">
+                                    <span class="text-slate-400">Grit Delta</span>
+                                    <span class="font-bold ${gritDelta > 0 ? 'text-emerald-400' : 'text-slate-300'}">${deltaFormatted}</span>
+                                </div>
+                            </div>
+
+                            <!-- Builder Evidence -->
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                ${escapeHTML(st.projects)}
+                            </p>
+
+                            <!-- Trait Mini-Bars -->
+                            <div class="space-y-1.5 mb-4 text-[11px] font-mono">
+                                <div class="flex items-center justify-between text-slate-400">
+                                    <span>Curiosity: <strong class="text-slate-200">${st.curiosity || 90}</strong></span>
+                                    <span>Persistence: <strong class="text-slate-200">${st.persistence || 90}</strong></span>
+                                    <span>Growth: <strong class="text-slate-200">${st.growth || 90}</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Skills Tags -->
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                ${(st.skills || []).map(skill => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-slate-200">
+                                        ${escapeHTML(skill)}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Bottom Card Actions: Edit Qualifications & Delete -->
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                            <div class="truncate text-[11px] font-mono text-slate-400">
+                                ${st.github ? `<span class="text-emerald-400/90">${escapeHTML(st.github)}</span>` : `<span>Portfolio verified</span>`}
+                            </div>
+                            <div class="flex items-center space-x-1.5 flex-shrink-0">
+                                <button onclick="openAccountModal('student', '${st.id}')" title="Edit Student Qualifications" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300 border border-white/10 text-xs font-semibold transition flex items-center space-x-1">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    <span>Edit</span>
+                                </button>
+                                <button onclick="confirmDeleteStudent('${st.id}')" title="Delete Student Account" class="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/25 text-red-400 border border-red-500/20 transition">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function confirmDeleteStudent(id) {
+            const st = students.find(s => s.id === id);
+            if (!st) return;
+            openConfirmModal(
+                `Delete ${st.name}'s Account?`,
+                'This will permanently remove this student profile and all associated qualifications from your local database.',
+                () => {
+                    students = students.filter(s => s.id !== id);
+                    saveToStorage();
+                    renderStudents();
+                    showToast('Student Deleted', `${st.name} was removed from the radar.`);
+                }
+            );
+        }
+
+        // =========================================================
+        // PROFESSOR LABS RENDERING & QUALIFICATION CONTROLS
+        // =========================================================
+        function renderLabs() {
+            const grid = document.getElementById('labs-grid');
+
+            if (professors.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-12 text-center border border-dashed border-white/15">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mx-auto mb-4">
+                            <i data-lucide="flask-conical" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">No Professor Labs Posted Yet</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto mt-1.5 leading-relaxed">
+                            Create a Professor Account to post research openings, manage required lab qualifications, and match students by actual engineering skills.
+                        </p>
+                        <button onclick="openAccountModal('professor')" class="mt-5 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 font-bold text-xs inline-flex items-center space-x-2 transition">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            <span>Create First Professor Account</span>
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = professors.map(lab => `
+                <article class="glass-card rounded-2xl p-6 flex flex-col justify-between border border-white/10 hover:border-cyan-500/35 transition">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-400 block">${escapeHTML(lab.dept)}</span>
+                                <h3 class="text-lg font-bold text-white mt-0.5">${escapeHTML(lab.title)}</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">Principal Investigator: <strong class="text-slate-200">${escapeHTML(lab.prof)}</strong></p>
+                            </div>
+
+                            <div class="flex items-center space-x-1.5 flex-shrink-0">
+                                <button onclick="openAccountModal('professor', '${lab.id}')" title="Edit Professor Account" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-white/10 text-xs font-semibold transition flex items-center space-x-1">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    <span>Edit</span>
+                                </button>
+                                <button onclick="confirmDeleteProfessor('${lab.id}')" title="Delete Professor Account" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-semibold transition flex items-center space-x-1">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    <span>Delete Account</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            ${escapeHTML(lab.desc)}
+                        </p>
+
+                        <!-- Dynamic Lab Qualifications Manager -->
+                        <div class="p-3.5 rounded-xl bg-obsidian-950/90 border border-white/10 mb-5">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Required Lab Qualifications</span>
+                                <button onclick="toggleInlineQualInput('${lab.id}')" class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 font-semibold">
+                                    + Add Qual
+                                </button>
+                            </div>
+
+                            <!-- Inline Add Qualification Input -->
+                            <div id="inline-qual-box-${lab.id}" class="hidden mb-2.5 flex items-center gap-2">
+                                <input type="text" id="inline-qual-input-${lab.id}" placeholder="e.g., PyTorch, Linux..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addLabQualification('${lab.id}');}" class="flex-grow px-2.5 py-1.5 bg-obsidian-900 border border-cyan-500/40 rounded-lg text-xs text-white focus:outline-none">
+                                <button onclick="addLabQualification('${lab.id}')" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-obsidian-950 text-xs font-bold">
+                                    Add
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5">
+                                ${(lab.skills || []).length === 0
+                                    ? `<span class="text-[11px] text-slate-500 italic">No specific qualifications listed yet.</span>`
+                                    : (lab.skills || []).map((skill, idx) => `
+                                        <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-200">
+                                            <span>${escapeHTML(skill)}</span>
+                                            <button onclick="removeLabQualification('${lab.id}', ${idx})" title="Remove Qualification" class="text-cyan-400 hover:text-red-400 font-bold leading-none">
+                                                ×
+                                            </button>
+                                        </span>
+                                    `).join('')
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="matchStudentsForLab('${lab.id}')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-obsidian-950 font-bold text-xs flex items-center justify-center space-x-2 transition">
+                        <i data-lucide="radar" class="w-4 h-4"></i>
+                        <span>Find Matching Talent on Radar</span>
+                    </button>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleInlineQualInput(labId) {
+            const box = document.getElementById(`inline-qual-box-${labId}`);
+            if (!box) return;
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById(`inline-qual-input-${labId}`)?.focus();
+            }
+        }
+
+        function addLabQualification(labId) {
+            const input = document.getElementById(`inline-qual-input-${labId}`);
+            if (!input) return;
+            const val = input.value.trim();
+            if (!val) return;
+            const lab = professors.find(p => p.id === labId);
+            if (!lab) return;
+            if (!lab.skills) lab.skills = [];
+            lab.skills.push(val);
+            saveToStorage();
+            renderLabs();
+            showToast('Qualification Added', `Added "${val}" to ${lab.prof}'s lab.`);
+        }
+
+        function removeLabQualification(labId, skillIdx) {
+            const lab = professors.find(p => p.id === labId);
+            if (!lab || !lab.skills) return;
+            const removed = lab.skills.splice(skillIdx, 1);
+            saveToStorage();
+            renderLabs();
+            showToast('Qualification Removed', `Removed "${removed[0]}" from ${lab.prof}'s lab.`);
+        }
+
+        function confirmDeleteProfessor(id) {
+            const lab = professors.find(p => p.id === id);
+            if (!lab) return;
+            openConfirmModal(
+                `Delete ${lab.prof}'s Account?`,
+                `This will permanently delete ${lab.prof}'s account and the "${lab.title}" lab listing.`,
+                () => {
+                    professors = professors.filter(p => p.id !== id);
+                    saveToStorage();
+                    renderLabs();
+                    showToast('Professor Account Deleted', `${lab.prof}'s account has been removed.`);
+                }
+            );
+        }
+
+        function matchStudentsForLab(labId) {
+            const lab = professors.find(p => p.id === labId);
+            if (!lab) return;
+            const queryStr = (lab.skills && lab.skills.length > 0) ? lab.skills.join(' ') : lab.title;
+            switchView('radar');
+            document.getElementById('radar-search-input').value = queryStr;
+            const banner = document.getElementById('active-lab-match-banner');
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+            document.getElementById('active-lab-match-text').innerText = `Showing top builder matches for ${lab.prof} (${lab.title})`;
+            renderStudents();
+        }
+
+        // =========================================================
+        // STUDENT IDEA INCUBATOR & PROFESSOR MENTORSHIP LOGIC
+        // =========================================================
+        function openIdeaModal(editId = '') {
+            document.getElementById('idea-form').reset();
+            document.getElementById('idea-edit-id').value = editId;
+
+            if (editId) {
+                const idea = studentIdeas.find(item => item.id === editId);
+                if (!idea) return;
+                document.getElementById('idea-modal-title').innerText = 'Edit Project Idea';
+                document.getElementById('idea-save-btn').innerText = 'Save Idea Changes';
+                document.getElementById('f-idea-student').value = idea.studentName;
+                document.getElementById('f-idea-major').value = idea.major;
+                document.getElementById('f-idea-title').value = idea.title;
+                document.getElementById('f-idea-domain').value = idea.domain;
+                document.getElementById('f-idea-problem').value = idea.problem;
+                document.getElementById('f-idea-stuck').value = idea.stuck;
+                document.getElementById('f-idea-skills').value = (idea.skills || []).join(', ');
+            } else {
+                document.getElementById('idea-modal-title').innerText = 'Upload Your Project Idea';
+                document.getElementById('idea-save-btn').innerText = 'Publish Project Idea';
+            }
+
+            document.getElementById('idea-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeIdeaModal() {
+            document.getElementById('idea-modal').classList.add('hidden');
+        }
+
+        function handleSaveIdea(e) {
+            e.preventDefault();
+            const editId = document.getElementById('idea-edit-id').value;
+            const studentName = document.getElementById('f-idea-student').value.trim();
+            const major = document.getElementById('f-idea-major').value.trim();
+            const title = document.getElementById('f-idea-title').value.trim();
+            const domain = document.getElementById('f-idea-domain').value;
+            const problem = document.getElementById('f-idea-problem').value.trim();
+            const stuck = document.getElementById('f-idea-stuck').value.trim();
+            const skills = document.getElementById('f-idea-skills').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            if (editId) {
+                const idx = studentIdeas.findIndex(item => item.id === editId);
+                if (idx !== -1) {
+                    studentIdeas[idx] = { ...studentIdeas[idx], studentName, major, title, domain, problem, stuck, skills };
+                }
+                showToast('Idea Updated', `"${title}" has been updated.`);
+            } else {
+                studentIdeas.unshift({
+                    id: 'idea_' + Date.now(),
+                    studentName,
+                    major,
+                    title,
+                    domain,
+                    problem,
+                    stuck,
+                    skills,
+                    mentors: []
+                });
+                showToast('Project Idea Published', `"${title}" is now live for professor mentorship!`);
+            }
+
+            saveToStorage();
+            closeIdeaModal();
+            switchView('ideas');
+        }
+
+        function openMentorModal(ideaId) {
+            const idea = studentIdeas.find(item => item.id === ideaId);
+            if (!idea) return;
+
+            document.getElementById('mentor-form').reset();
+            document.getElementById('mentor-target-idea-id').value = idea.id;
+            document.getElementById('mentor-idea-preview').innerHTML = `
+                <div class="font-bold text-white mb-0.5">${escapeHTML(idea.title)}</div>
+                <div class="text-slate-400 mb-1.5">Proposed by <span class="text-amber-300 font-semibold">${escapeHTML(idea.studentName)}</span> (${escapeHTML(idea.major)})</div>
+                <div class="text-slate-300"><strong class="text-amber-400">Needs help with:</strong> ${escapeHTML(idea.stuck)}</div>
+            `;
+
+            const select = document.getElementById('f-mentor-prof-select');
+            select.innerHTML = `<option value="">-- Choose an existing Professor Account (optional) --</option>` +
+                professors.map(p => `<option value="${p.id}">${escapeHTML(p.prof)} (${escapeHTML(p.dept)})</option>`).join('');
+
+            document.getElementById('mentor-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function autofillMentorFromLab() {
+            const profId = document.getElementById('f-mentor-prof-select').value;
+            if (!profId) return;
+            const prof = professors.find(p => p.id === profId);
+            if (!prof) return;
+            document.getElementById('f-mentor-name').value = prof.prof;
+            document.getElementById('f-mentor-dept').value = prof.dept;
+        }
+
+        function closeMentorModal() {
+            document.getElementById('mentor-modal').classList.add('hidden');
+        }
+
+        function handleSaveMentorOffer(e) {
+            e.preventDefault();
+            const ideaId = document.getElementById('mentor-target-idea-id').value;
+            const profName = document.getElementById('f-mentor-name').value.trim();
+            const dept = document.getElementById('f-mentor-dept').value.trim();
+            const note = document.getElementById('f-mentor-note').value.trim();
+
+            const idea = studentIdeas.find(item => item.id === ideaId);
+            if (!idea) return;
+            if (!idea.mentors) idea.mentors = [];
+
+            idea.mentors.push({
+                id: 'mtr_' + Date.now(),
+                profName,
+                dept,
+                note
+            });
+
+            saveToStorage();
+            closeMentorModal();
+            renderIdeas();
+            showToast('Mentorship Confirmed', `${profName} is now mentoring "${idea.title}"!`);
+        }
+
+        function removeMentorFromIdea(ideaId, mentorIndex) {
+            const idea = studentIdeas.find(item => item.id === ideaId);
+            if (!idea || !idea.mentors) return;
+            const removed = idea.mentors.splice(mentorIndex, 1);
+            saveToStorage();
+            renderIdeas();
+            showToast('Mentor Removed', `Removed ${removed[0].profName} from this project.`);
+        }
+
+        function confirmDeleteIdea(id) {
+            const idea = studentIdeas.find(item => item.id === id);
+            if (!idea) return;
+            openConfirmModal(
+                `Delete "${idea.title}"?`,
+                'This will permanently remove this student project idea and any attached mentorship notes.',
+                () => {
+                    studentIdeas = studentIdeas.filter(item => item.id !== id);
+                    saveToStorage();
+                    renderIdeas();
+                    showToast('Idea Deleted', `"${idea.title}" was removed.`);
+                }
+            );
+        }
+
+        function renderIdeas() {
+            const grid = document.getElementById('ideas-grid');
+            const query = (document.getElementById('idea-search-input')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('idea-status-filter')?.value || 'all';
+
+            if (studentIdeas.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-12 text-center border border-dashed border-amber-500/25">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto mb-4">
+                            <i data-lucide="lightbulb" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">No Student Project Ideas Yet</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto mt-1.5 leading-relaxed">
+                            Have an idea for an app, hardware device, or research experiment but don't know where to begin? Post your idea here so interested professors can step in and mentor you.
+                        </p>
+                        <button onclick="openIdeaModal()" class="mt-5 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-bold text-xs inline-flex items-center space-x-2 transition">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Upload First Project Idea</span>
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const filtered = studentIdeas.filter(idea => {
+                const hasMentors = (idea.mentors || []).length > 0;
+                if (statusFilter === 'seeking' && hasMentors) return false;
+                if (statusFilter === 'mentored' && !hasMentors) return false;
+                if (query) {
+                    const hay = `${idea.title} ${idea.studentName} ${idea.major} ${idea.domain} ${idea.problem} ${idea.stuck} ${(idea.skills || []).join(' ')}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-10 text-center">
+                        <p class="text-sm font-semibold text-white">No project ideas match your filter.</p>
+                        <button onclick="document.getElementById('idea-search-input').value=''; document.getElementById('idea-status-filter').value='all'; renderIdeas();" class="mt-3 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">
+                            Reset Filters
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(idea => {
+                const mentors = idea.mentors || [];
+                const isMentored = mentors.length > 0;
+
+                return `
+                    <article class="glass-card rounded-2xl p-6 flex flex-col justify-between border ${isMentored ? 'border-emerald-500/40' : 'border-amber-500/30'} transition">
+                        <div>
+                            <!-- Header Badges & Actions -->
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div>
+                                    ${isMentored
+                                        ? `<span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mb-2"><span>🟢 MENTORSHIP ACTIVE (${mentors.length})</span></span>`
+                                        : `<span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35 mb-2"><span>🟡 SEEKING FACULTY MENTOR</span></span>`
+                                    }
+                                    <h3 class="text-base font-bold text-white leading-snug">${escapeHTML(idea.title)}</h3>
+                                    <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] font-mono text-slate-400">
+                                        <span class="text-amber-300 font-semibold">${escapeHTML(idea.studentName)}</span>
+                                        <span>·</span>
+                                        <span>${escapeHTML(idea.major)}</span>
+                                        <span>·</span>
+                                        <span class="text-indigo-300">${escapeHTML(idea.domain)}</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-1.5 flex-shrink-0">
+                                    <button onclick="openIdeaModal('${idea.id}')" title="Edit Idea" class="p-1.5 rounded-lg bg-white/5 hover:bg-amber-500/20 text-slate-300 hover:text-amber-300 border border-white/10 transition">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="confirmDeleteIdea('${idea.id}')" title="Delete Idea" class="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/25 text-red-400 border border-red-500/20 transition">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Problem & Vision -->
+                            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                ${escapeHTML(idea.problem)}
+                            </p>
+
+                            <!-- Where Student Needs Guidance -->
+                            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 mb-4">
+                                <span class="block text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold mb-1">Where I Need Guidance to Start:</span>
+                                <p class="text-xs text-amber-100/90 leading-relaxed">${escapeHTML(idea.stuck)}</p>
+                            </div>
+
+                            <!-- Existing Student Skills -->
+                            ${(idea.skills || []).length > 0 ? `
+                                <div class="flex flex-wrap items-center gap-1.5 mb-4">
+                                    <span class="text-[10px] font-mono text-slate-400 mr-1">Current Skills:</span>
+                                    ${idea.skills.map(sk => `<span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">${escapeHTML(sk)}</span>`).join('')}
+                                </div>
+                            ` : ''}
+
+                            <!-- Faculty Mentors Section -->
+                            ${isMentored ? `
+                                <div class="space-y-2 mb-4 pt-3 border-t border-white/10">
+                                    <span class="block text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">Guiding Professors &amp; First-Step Roadmap:</span>
+                                    ${mentors.map((m, idx) => `
+                                        <div class="p-3 rounded-xl bg-obsidian-950/90 border border-emerald-500/30 text-xs">
+                                            <div class="flex items-center justify-between gap-2 mb-1">
+                                                <div>
+                                                    <span class="font-bold text-cyan-300">${escapeHTML(m.profName)}</span>
+                                                    <span class="text-[11px] font-mono text-slate-400"> · ${escapeHTML(m.dept)}</span>
+                                                </div>
+                                                <button onclick="removeMentorFromIdea('${idea.id}', ${idx})" title="Remove Mentor" class="text-slate-500 hover:text-red-400 text-xs font-mono">×</button>
+                                            </div>
+                                            <p class="text-slate-300 leading-relaxed">"${escapeHTML(m.note)}"</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Bottom Action: Professor Mentor Button -->
+                        <button onclick="openMentorModal('${idea.id}')" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 font-bold text-xs flex items-center justify-center space-x-2 transition">
+                            <i data-lucide="award" class="w-4 h-4"></i>
+                            <span>${isMentored ? 'Add Another Faculty Mentor' : 'Guide & Mentor This Student'}</span>
+                        </button>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // HIDDEN CONSTELLATIONS RADAR VISUALIZATION
+        // =========================================================
+        function renderConstellations() {
+            const container = document.getElementById('constellation-content');
+
+            if (students.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 border border-dashed border-white/15 rounded-2xl">
+                        <p class="text-sm font-semibold text-white">No Stars on the Constellation Map Yet</p>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">
+                            Create at least 2 student profiles across different domains to see Hidden Genius cluster complementary builders into research pods.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const domainAngles = {
+                'AI & Machine Learning': 0,
+                'Bioinformatics & Health': 72,
+                'Systems & Cybersecurity': 144,
+                'Robotics & Hardware': 216,
+                'Data & Computational Science': 288
+            };
+
+            const cx = 210;
+            const cy = 210;
+            const points = students.map((st, idx) => {
+                const baseAngle = domainAngles[st.domain] !== undefined ? domainAngles[st.domain] : (idx * 65);
+                const jitter = ((idx * 29) % 36) - 18;
+                const rad = ((baseAngle + jitter) * Math.PI) / 180;
+                const dist = Math.max(35, Math.min(170, (105 - Number(st.score)) * 3.1));
+                const x = Math.round(cx + dist * Math.cos(rad));
+                const y = Math.round(cy + dist * Math.sin(rad));
+                return { ...st, x, y, gem: isHiddenGeniusGem(st) };
+            });
+
+            // Form interdisciplinary pods of 2-3 students with distinct domains
+            const pods = [];
+            const used = new Set();
+            for (let i = 0; i < points.length; i++) {
+                if (used.has(points[i].id)) continue;
+                const pod = [points[i]];
+                const domains = new Set([points[i].domain]);
+                for (let j = i + 1; j < points.length && pod.length < 3; j++) {
+                    if (!used.has(points[j].id) && !domains.has(points[j].domain)) {
+                        pod.push(points[j]);
+                        domains.add(points[j].domain);
+                    }
+                }
+                if (pod.length >= 2) {
+                    pod.forEach(m => used.add(m.id));
+                    pods.push(pod);
+                }
+            }
+
+            let linesSVG = '';
+            pods.forEach(pod => {
+                for (let i = 0; i < pod.length - 1; i++) {
+                    linesSVG += `<line x1="${pod[i].x}" y1="${pod[i].y}" x2="${pod[i + 1].x}" y2="${pod[i + 1].y}" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7" />`;
+                }
+            });
+
+            const nodesSVG = points.map(pt => `
+                <g>
+                    <circle cx="${pt.x}" cy="${pt.y}" r="${pt.gem ? 8 : 6}" fill="${pt.gem ? '#10b981' : '#38bdf8'}" opacity="0.25" />
+                    <circle cx="${pt.x}" cy="${pt.y}" r="${pt.gem ? 4.5 : 3.5}" fill="${pt.gem ? '#34d399' : '#7dd3fc'}" />
+                    <text x="${pt.x + 8}" y="${pt.y + 4}" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">${escapeHTML(pt.name)} (${pt.score})</text>
+                </g>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-center">
+                    <div class="lg:col-span-3 flex justify-center bg-obsidian-950/90 rounded-2xl border border-white/10 p-4">
+                        <svg viewBox="0 0 420 420" class="w-full max-w-md h-auto">
+                            <circle cx="210" cy="210" r="175" fill="none" stroke="rgba(255,255,255,0.07)" />
+                            <circle cx="210" cy="210" r="120" fill="none" stroke="rgba(255,255,255,0.09)" stroke-dasharray="3 3" />
+                            <circle cx="210" cy="210" r="65" fill="none" stroke="rgba(16,185,129,0.22)" />
+                            <circle cx="210" cy="210" r="4" fill="#10b981" />
+                            ${linesSVG}
+                            ${nodesSVG}
+                        </svg>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-3">
+                        <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+                            <i data-lucide="network" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Discovered Interdisciplinary Pods (${pods.length})</span>
+                        </h3>
+                        <p class="text-xs text-slate-400">
+                            Closer to center = higher Research Potential Score. Dashed lines link cross-domain builders ready to form research teams.
+                        </p>
+                        ${pods.length === 0
+                            ? `<div class="p-4 rounded-xl bg-obsidian-950/80 border border-white/10 text-xs text-slate-400">Add at least 2 students across different research domains to form an interdisciplinary constellation pod.</div>`
+                            : pods.map((pod, idx) => `
+                                <div class="p-4 rounded-xl bg-obsidian-950/90 border border-indigo-500/30 space-y-2">
+                                    <div class="flex items-center justify-between text-[11px] font-mono">
+                                        <span class="text-indigo-300 font-bold">Constellation Pod #${idx + 1}</span>
+                                        <span class="text-emerald-400">Avg Potential: ${Math.round(pod.reduce((acc, m) => acc + Number(m.score), 0) / pod.length)}</span>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        ${pod.map(m => `
+                                            <div class="flex items-center justify-between text-xs bg-white/5 px-2.5 py-1.5 rounded-lg">
+                                                <span class="font-semibold text-white">${escapeHTML(m.name)}</span>
+                                                <span class="text-[10px] font-mono text-slate-400">${escapeHTML(m.domain)}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `).join('')
+                        }
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // CONFIRMATION MODAL & TOAST HELPERS
+        // =========================================================
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').innerText = title;
+            document.getElementById('confirm-message').innerText = message;
+            pendingConfirmCallback = onConfirm;
+            document.getElementById('confirm-proceed-btn').onclick = () => {
+                if (pendingConfirmCallback) pendingConfirmCallback();
+                closeConfirmModal();
+            };
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            pendingConfirmCallback = null;
+        }
+
+        function confirmClearAllData() {
+            openConfirmModal(
+                'Reset All Local Database Records?',
+                'This will permanently clear all Student Accounts, Professor Accounts, and Student Project Ideas stored in your browser.',
+                () => {
+                    students = [];
+                    professors = [];
+                    studentIdeas = [];
+                    saveToStorage();
+                    renderStudents();
+                    renderLabs();
+                    renderIdeas();
+                    showToast('Database Cleared', 'All local accounts and ideas have been reset.');
+                }
+            );
+        }
+
+        let toastTimer = null;
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('hidden');
+            lucide.createIcons();
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3400);
+        }
+
+        // =========================================================
+        // INITIALIZE APP ON WINDOW LOAD
+        // =========================================================
+        window.onload = function() {
+            loadFromStorage();
+            updateGlobalCounters();
+            renderStudents();
+            renderLabs();
+            renderIdeas();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
